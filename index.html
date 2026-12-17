@@ -3,324 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Бинарный код сайта</title>
+<title></title>
 <style>
-  :root {
-    --bg: #0b0f14;
-    --card: #121821;
-    --card2: #0d131b;
-    --line: #23303f;
-    --text: #e6edf3;
-    --muted: #8b98a9;
-    --green: #3ddc84;
-    --blue: #58a6ff;
-    --yellow: #ffd166;
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: #ffffff;
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
   body {
-    background: radial-gradient(1200px 600px at 50% -200px, #16212e 0%, var(--bg) 60%);
-    color: var(--text);
-    font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    line-height: 1.5;
     min-height: 100vh;
-    padding: 24px 14px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
   }
-  .wrap { max-width: 920px; margin: 0 auto; }
-  h1 { font-size: clamp(24px, 4vw, 34px); margin: 0 0 6px; }
-  h1 .b { color: var(--green); font-family: Consolas, monospace; }
-  .sub { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 18px 18px 16px;
-    margin-bottom: 18px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.35);
-  }
-  .card h2 {
-    font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px;
-    color: var(--muted); margin: 0 0 10px; font-weight: 700;
-  }
-  .addr {
-    display: inline-block;
-    font-family: Consolas, monospace;
-    font-size: clamp(14px, 2.6vw, 18px);
-    color: var(--yellow);
-    background: var(--card2);
-    border: 1px dashed var(--line);
-    border-radius: 10px;
-    padding: 6px 12px;
-    word-break: break-all;
-    margin-bottom: 12px;
-    text-decoration: none;
-  }
-  .code {
-    font-family: Consolas, monospace;
-    font-size: clamp(13px, 2.2vw, 17px);
-    letter-spacing: 0.4px;
-    color: var(--green);
-    background: var(--card2);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px 14px;
+  .digits {
+    max-width: 900px;
+    color: #000000;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: clamp(14px, 2.2vw, 20px);
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+    word-spacing: 8px;
+    text-align: center;
     word-break: break-word;
-    user-select: all;
-    line-height: 1.8;
   }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
-  button, .btn {
-    font: inherit;
-    font-weight: 700;
-    font-size: 14px;
-    color: #06131c;
-    background: linear-gradient(180deg, #7ee3ff, #3db7f0);
-    border: 0;
-    border-radius: 10px;
-    padding: 9px 16px;
-    cursor: pointer;
-    transition: transform .08s, filter .15s;
-  }
-  button:hover, .btn:hover { filter: brightness(1.08); }
-  button:active { transform: scale(.97); }
-  button.ghost {
-    background: transparent;
-    color: var(--blue);
-    border: 1px solid var(--line);
-  }
-  .hint { color: var(--muted); font-size: 13px; }
-  .ok { color: var(--green); font-size: 13px; font-weight: 700; opacity: 0; transition: opacity .2s; }
-  .ok.show { opacity: 1; }
-
-  .alphabet {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-    gap: 8px;
-  }
-  .cell {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: var(--card2);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 6px 10px;
-    font-family: Consolas, monospace;
-    font-size: 14px;
-  }
-  .cell .ch { color: var(--yellow); font-size: 17px; font-weight: 700; }
-  .cell .bits { color: var(--green); letter-spacing: 0.5px; }
-  .cell .name { color: var(--muted); font-size: 10px; font-family: "Segoe UI", sans-serif; display: block; text-align: right; }
-
-  .conv { display: grid; gap: 10px; }
-  label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); font-weight: 700; }
-  textarea {
-    width: 100%;
-    min-height: 92px;
-    resize: vertical;
-    background: var(--card2);
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px;
-    font-family: Consolas, monospace;
-    font-size: 15px;
-    outline: none;
-  }
-  textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(88,166,255,.15); }
-  #digits { color: var(--green); }
-  .btns { display: flex; gap: 8px; flex-wrap: wrap; }
-  .openLink { display: none; }
-  .openLink.show { display: inline-block; }
-  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 26px; }
-  footer a { color: var(--blue); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1><span class="b">0100101</span> Бинарный код сайта</h1>
-  <p class="sub">Адрес этого сайта, записанный цифрами 0 и 1 (двоичный код, 8 бит на каждый символ).</p>
-
-  <div class="card">
-    <h2>Адрес сайта</h2>
-    <a class="addr" id="addr" href="./" target="_blank" rel="noopener"></a>
-    <h2>Код адреса</h2>
-    <div class="code" id="code"></div>
-    <div class="row">
-      <button id="copyBtn" type="button">Скопировать код</button>
-      <button id="copyUrlBtn" class="ghost" type="button">Скопировать адрес</button>
-      <span class="ok" id="ok">Скопировано!</span>
-    </div>
-    <p class="hint" style="margin:10px 0 0">Каждые 8 цифр — один символ адреса. Например, <b>01101000</b> — это буква «h».</p>
-  </div>
-
-  <div class="card">
-    <h2>Алфавит адреса</h2>
-    <div class="alphabet" id="alphabet"></div>
-  </div>
-
-  <div class="card">
-    <h2>Переводчик 0/1 ⇄ текст</h2>
-    <div class="conv">
-      <label for="digits">Цифры (0 и 1)</label>
-      <textarea id="digits" spellcheck="false" placeholder="Вставь сюда код из 0 и 1, например: 01101000 01101001"></textarea>
-      <div class="btns">
-        <button id="toTextBtn" type="button">↓ Перевести в текст</button>
-        <button id="toBitsBtn" class="ghost" type="button">↑ Перевести в цифры</button>
-      </div>
-      <label for="text">Текст</label>
-      <textarea id="text" spellcheck="false" placeholder="Или напиши сюда текст — он превратится в 0 и 1"></textarea>
-      <div class="btns">
-        <a id="openLink" class="btn openLink" target="_blank" rel="noopener">Открыть ссылку ↗</a>
-        <span class="hint" id="status"></span>
-      </div>
-    </div>
-  </div>
-
-  <footer><a href="https://vepal6035-create.github.io/site2/">← Второй сайт</a></footer>
-</div>
-
-<script>
-(function () {
-  var SITE_URL = 'https://vepal6035-create.github.io/site2/';
-  var SPECIAL = {
-    ' ': 'пробел', '!': '!', '"': 'кавычка', '#': '#', '$': '$', '%': '%', '&': '&',
-    "'": 'апостроф', '(': '(', ')': ')', '*': '*', '+': '+', ',': 'запятая', '-': 'дефис',
-    '.': 'точка', '/': 'слэш', ':': 'двоеточие', ';': ';', '<': '<', '=': '=', '>': '>',
-    '?': '?', '@': 'собака', '[': '[', '\\': 'слэш', ']': ']', '^': '^', '_': 'подчёрк.',
-    '`': '`', '{': '{', '|': '|', '}': '}', '~': '~'
-  };
-
-  function encodeBits(str) {
-    var bytes = new TextEncoder().encode(str);
-    var out = [];
-    for (var i = 0; i < bytes.length; i++) out.push(bytes[i].toString(2).padStart(8, '0'));
-    return out;
-  }
-
-  function cleanBits(str) {
-    return str.replace(/[^01]/g, '');
-  }
-
-  function decodeBits(raw) {
-    var bits = cleanBits(raw);
-    if (!bits) return { text: '', error: '' };
-    while (bits.length % 8 !== 0) bits = '0' + bits;
-    var bytes = new Uint8Array(bits.length / 8);
-    for (var i = 0; i < bytes.length; i++) bytes[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2);
-    try {
-      var text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-      return { text: text, error: '' };
-    } catch (e) {
-      var loose = new TextDecoder('utf-8').decode(bytes);
-      return { text: loose, error: 'В коде есть ошибка: какие-то 8 цифр не складываются в букву.' };
-    }
-  }
-
-  var groups = encodeBits(SITE_URL);
-  var bitsWithSpaces = groups.join(' ');
-
-  var addrEl = document.getElementById('addr');
-  addrEl.textContent = SITE_URL;
-  addrEl.href = SITE_URL;
-  document.getElementById('code').textContent = bitsWithSpaces;
-
-  // Alphabet table (unique characters in order of first appearance)
-  var seen = {}, order = [];
-  for (var i = 0; i < SITE_URL.length; i++) {
-    var ch = SITE_URL[i];
-    if (!seen[ch]) { seen[ch] = true; order.push(ch); }
-  }
-  var alphaEl = document.getElementById('alphabet');
-  order.forEach(function (ch) {
-    var cell = document.createElement('div');
-    cell.className = 'cell';
-    var left = document.createElement('span');
-    left.className = 'ch';
-    left.textContent = ch;
-    var right = document.createElement('span');
-    var bits = document.createElement('span');
-    bits.className = 'bits';
-    bits.textContent = encodeBits(ch)[0];
-    var name = document.createElement('span');
-    name.className = 'name';
-    name.textContent = SPECIAL[ch] || (ch.toLowerCase() !== ch.toUpperCase() ? 'буква' : 'цифра');
-    right.appendChild(bits);
-    right.appendChild(name);
-    cell.appendChild(left);
-    cell.appendChild(right);
-    alphaEl.appendChild(cell);
-  });
-
-  var okEl = document.getElementById('ok');
-  var okTimer = null;
-  function flash(msg) {
-    okEl.textContent = msg;
-    okEl.classList.add('show');
-    clearTimeout(okTimer);
-    okTimer = setTimeout(function () { okEl.classList.remove('show'); }, 1500);
-  }
-  function copyText(txt, label) {
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = txt;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(function () { flash(label); }, function () { fallback(); flash(label); });
-    } else {
-      fallback();
-      flash(label);
-    }
-  }
-  document.getElementById('copyBtn').addEventListener('click', function () { copyText(bitsWithSpaces, 'Код скопирован!'); });
-  document.getElementById('copyUrlBtn').addEventListener('click', function () { copyText(SITE_URL, 'Адрес скопирован!'); });
-
-  // Translator
-  var digitsEl = document.getElementById('digits');
-  var textEl = document.getElementById('text');
-  var statusEl = document.getElementById('status');
-  var openLinkEl = document.getElementById('openLink');
-
-  function looksLikeUrl(s) {
-    return /^(https?:\/\/|www\.)\S+$/i.test(s.trim());
-  }
-  function updateResult(res) {
-    textEl.value = res.text;
-    statusEl.textContent = res.error || '';
-    if (looksLikeUrl(res.text)) {
-      var u = res.text.trim();
-      openLinkEl.href = /^https?:\/\//i.test(u) ? u : 'https://' + u;
-      openLinkEl.classList.add('show');
-    } else {
-      openLinkEl.classList.remove('show');
-    }
-  }
-  function decodeFromDigits() {
-    var raw = digitsEl.value;
-    if (!cleanBits(raw)) { updateResult({ text: '', error: '' }); return; }
-    updateResult(decodeBits(raw));
-  }
-  function encodeFromText() {
-    var t = textEl.value;
-    digitsEl.value = t ? encodeBits(t).join(' ') : '';
-    statusEl.textContent = '';
-    openLinkEl.classList.toggle('show', looksLikeUrl(t));
-    if (looksLikeUrl(t)) openLinkEl.href = /^https?:\/\//i.test(t.trim()) ? t.trim() : 'https://' + t.trim();
-  }
-  digitsEl.addEventListener('input', decodeFromDigits);
-  textEl.addEventListener('input', encodeFromText);
-  document.getElementById('toTextBtn').addEventListener('click', decodeFromDigits);
-  document.getElementById('toBitsBtn').addEventListener('click', encodeFromText);
-
-  // Pre-fill with the site's own code
-  digitsEl.value = bitsWithSpaces;
-  decodeFromDigits();
-})();
-</script>
+<div class="digits">01101000 01110100 01110100 01110000 01110011 00111010 00101111 00101111 01110110 01100101 01110000 01100001 01101100 00110110 00110000 00110011 00110101 00101101 01100011 01110010 01100101 01100001 01110100 01100101 00101110 01100111 01101001 01110100 01101000 01110101 01100010 00101110 01101001 01101111 00101111 01110011 01101001 01110100 01100101 00110010 00101111</div>
 </body>
 </html>
